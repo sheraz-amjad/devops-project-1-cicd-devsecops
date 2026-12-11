@@ -1,0 +1,12 @@
+severity:
+  - CRITICAL
+  - HIGH
+
+ignore-unfixed: true
+
+vulnerability:
+  type:
+    - os
+    - library
+
+exit-code: 1
