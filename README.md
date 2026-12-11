@@ -35,7 +35,7 @@ GitHub Push → Tests → SAST → Docker Build → Trivy Scan → DAST → Depl
 
 ```bash
 # Clone
-git clone https://github.com/YOUR_USERNAME/devops-project-1-cicd-devsecops.git
+git clone https://github.com/sheraz-amjad/devops-project-1-cicd-devsecops.git
 cd devops-project-1-cicd-devsecops
 
 # Start everything
