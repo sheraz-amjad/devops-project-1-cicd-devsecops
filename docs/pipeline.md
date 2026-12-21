@@ -48,6 +48,10 @@ Triggered on: Weekly schedule (Monday 6 AM UTC) + manual dispatch.
 
 ## GitHub Secrets Required
 
+Configure the staging deployment secrets in the repository's `staging` environment
+(Settings → Environments → staging). The deployment job checks that all three are
+present before attempting SSH.
+
 | Secret | Used In | Description |
 |--------|---------|-------------|
 | `SONAR_TOKEN` | CI | SonarQube authentication |
