@@ -74,6 +74,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate staging SSH secrets
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_USER: ${{ secrets.STAGING_USER }}
+          STAGING_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+        run: |
+          missing=0
+          for secret_name in STAGING_HOST STAGING_USER STAGING_SSH_KEY; do
+            if [ -z "${!secret_name}" ]; then
+              echo "::error::Missing required staging secret: ${secret_name}"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
         with:
